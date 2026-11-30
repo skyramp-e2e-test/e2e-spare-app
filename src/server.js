@@ -24,8 +24,8 @@ app.post('/api/invitations', async (req, res) => {
     await mail.sendMail({
         from: 'Team <invites@team.test>',
         to: email,
-        subject: 'You are invited to the team',
-        text: 'You have been invited to join the team.',
+        subject: (invitedBy ? invitedBy + ' invited you to the team' : 'You are invited to the team'),
+        text: (invitedBy ? invitedBy + ' invited you to join the team.' : 'You have been invited to join the team.') + '\n\nThis invitation expires in 7 days.',
     });
     res.status(201).json({ ...rows[0], emailed: true });
 });
