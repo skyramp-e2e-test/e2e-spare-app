@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Orders</title></head>
+<body>
+  <h1>Orders</h1>
+  <form id="add"><label>Name <input id="name" name="name" required></label> <button type="submit">Add</button></form>
+  <ul id="list"></ul>
+  <p id="error" role="alert"></p>
+  
+  <script>
+    async function load() {
+      const r = await fetch('/api/items');
+      const body = await r.json();
+      document.getElementById('list').innerHTML = (body.items || body).map((i) => '<li>' + i.name + '</li>').join('');
+    }
+    document.getElementById('add').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const r = await fetch('/api/items', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: document.getElementById('name').value }) });
+      document.getElementById('error').textContent = r.ok ? '' : 'Could not save (' + r.status + ')';
+      load();
+    });
+    load();
+  </script>
+</body>
+</html>
