@@ -1,0 +1,13 @@
+# Local payments stub: use with  docker compose -f docker-compose.yml -f docker-compose.stub.yml up
+services:
+  payments-stub:
+    build: ./stub
+    ports:
+      - "4010:4010"
+
+  api:
+    depends_on:
+      - payments-stub
+    environment:
+      PAYMENTS_URL: http://payments-stub:4010/v2
+      PAYMENTS_API_KEY: stub-test-key
