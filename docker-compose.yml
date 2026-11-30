@@ -1,0 +1,28 @@
+services:
+  api:
+    build: ./packages/api
+    environment:
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+
+  web:
+    build: ./packages/web
+    depends_on:
+      - api
+    environment:
+      API_URL: http://api:3000
+      PORT: "8080"
+    ports:
+      - "8080:8080"
+
+  admin:
+    build: ./packages/admin
+    depends_on:
+      - api
+    environment:
+      API_URL: http://api:3000
+      ADMIN_UPSTREAM: http://admin-backend.internal:7000
+      PORT: "9090"
+    ports:
+      - "9090:9090"

@@ -1,0 +1,7 @@
+{
+  "name": "tasks-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ]
+}
