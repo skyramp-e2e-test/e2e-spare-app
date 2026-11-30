@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+
+  web:
+    build: ./web
+    depends_on:
+      - api
+    environment:
+      API_URL: http://api:3000
+      PORT: "8080"
+    ports:
+      - "8080:8080"

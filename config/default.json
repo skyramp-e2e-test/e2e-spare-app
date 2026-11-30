@@ -1,0 +1,9 @@
+{
+  "database": {
+    "host": "notes-db.prod.internal",
+    "port": 5432,
+    "user": "app",
+    "password": "app",
+    "database": "app"
+  }
+}
