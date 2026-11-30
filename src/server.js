@@ -11,8 +11,8 @@ app.use(express.json());
 
 app.get('/health', (_req, res) => res.json({ status: 'ok', mode: MODE }));
 app.get('/api/items', async (_req, res) => {
-    const items = MODE === 'live' ? (await pool.query('SELECT id, name, created_at FROM records ORDER BY id')).rows : SAMPLE;
-    res.json({ items });
+    const items = MODE === 'live' ? (await pool.query('SELECT id, name, created_at FROM records ORDER BY created_at DESC, id DESC')).rows : SAMPLE;
+    res.json({ items, count: items.length });
 });
 app.post('/api/items', async (req, res) => {
     if (!req.body || !req.body.name) return res.status(400).json({ error: 'name is required' });

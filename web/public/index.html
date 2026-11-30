@@ -6,7 +6,7 @@
   <form id="add"><label>Name <input id="name" name="name" required></label> <button type="submit">Add</button></form>
   <ul id="list"></ul>
   <p id="error" role="alert"></p>
-  
+  <p>Newest first.</p>
   <script>
     async function load() {
       const r = await fetch('/api/items');
