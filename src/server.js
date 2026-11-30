@@ -24,8 +24,11 @@ app.get('/api/items/:id/price', async (req, res) => {
     const { rows } = await pool.query('SELECT price_cents FROM products WHERE id = $1', [req.params.id]);
     if (!rows.length) return res.status(404).json({ error: 'no such product' });
     const currency = String(req.query.currency || 'EUR').toUpperCase();
+    if (!/^[A-Z]{3}$/.test(currency)) return res.status(400).json({ error: 'currency must be a three-letter code' });
+    if (currency === 'USD') return res.json({ currency, price: rows[0].price_cents / 100, rate: 1 });
     try {
-        res.json({ currency, price: Math.round(rows[0].price_cents * (await rate(currency))) / 100 });
+        const r = await rate(currency);
+        res.json({ currency, price: Math.round(rows[0].price_cents * r) / 100, rate: r });
     } catch (e) {
         res.status(502).json({ error: 'exchange-rates service not reachable: ' + e.message });
     }
