@@ -1,8 +1,7 @@
 {
-  "name": "e2e-web-app",
+  "name": "orders-api",
   "version": "1.0.0",
   "private": true,
-  "description": "Small Express + PostgreSQL web app for end-to-end testing",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js"
@@ -11,7 +10,6 @@
     "node": ">=18"
   },
   "dependencies": {
-    "cookie-parser": "^1.4.7",
     "express": "^4.21.2",
     "pg": "^8.13.1"
   }
