@@ -23,6 +23,7 @@ function createApp({ pool, signingSecret }) {
 
   app.get('/health', (_req, res) => res.status(200).json({ status: 'ok' }));
   app.get('/healthz', (_req, res) => res.status(200).json({ status: 'ok' }));
+  app.get('/api/version', (_req, res) => res.status(200).json({ name: 'e2e-spare-app', version: '0.0.1-c0510' }));
 
   app.get('/', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'index.html')));
   app.get('/login', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'login.html')));
