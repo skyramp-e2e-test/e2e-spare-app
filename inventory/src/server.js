@@ -1,11 +1,17 @@
 const express = require('express');
 
-// Stock levels, in memory (test data).
+// Products, prices in cents, and stock levels, in memory (test data).
+const products = {
+    'MUG-1': { name: 'Mug', price: 1200 },
+    'TEE-1': { name: 'T-shirt', price: 2500 },
+    'CAP-1': { name: 'Cap', price: 1800 },
+};
 const stock = { 'MUG-1': 25, 'TEE-1': 10, 'CAP-1': 0 };
 const app = express();
 app.use(express.json());
 
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
+app.get('/products', (_req, res) => res.json({ products }));
 app.get('/stock/:sku', (req, res) => {
     if (!(req.params.sku in stock)) return res.status(404).json({ error: 'unknown sku' });
     res.json({ sku: req.params.sku, available: stock[req.params.sku] });

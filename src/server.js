@@ -1,4 +1,5 @@
 const express = require('express');
+const { load } = require('./catalog');
 const cart = require('./cart');
 const promo = require('./promo');
 const { checkout, orders } = require('./checkout');
@@ -56,5 +57,12 @@ app.get('/api/orders/:id', (req, res) => {
     res.json(o);
 });
 
+// The API needs the price list from the inventory service before it can serve carts: start inventory first.
 const port = Number(process.env.PORT || 3000);
-app.listen(port, () => console.log('shop API listening on ' + port));
+load().then(
+    (n) => app.listen(port, () => console.log(`shop API listening on ${port} (${n} products)`)),
+    (e) => {
+        console.error(`cannot load products from the inventory service (${e.message}); start inventory before the API`);
+        process.exit(1);
+    },
+);

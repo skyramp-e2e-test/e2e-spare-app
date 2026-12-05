@@ -11,6 +11,8 @@ A small shop: an API with carts, promo codes and checkout, and an inventory serv
 docker compose up --build
 ```
 
+The API reads the product list and prices from the inventory service when it starts, so start inventory before the API.
+
 API (data is in memory; prices in cents):
 
 - `GET /health`
@@ -20,4 +22,4 @@ API (data is in memory; prices in cents):
 - `POST /api/checkout` (`{"cartId": "1"}`): reserves stock in the inventory service, then places the order
 - `GET /api/orders/:id`
 
-Inventory: `GET /health`, `GET /stock/:sku`, `POST /stock/:sku/reserve` (`{"qty": 1}`).
+Inventory: `GET /health`, `GET /products`, `GET /stock/:sku`, `POST /stock/:sku/reserve` (`{"qty": 1}`).

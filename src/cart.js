@@ -1,4 +1,4 @@
-const catalog = require('./catalog');
+const { catalog } = require('./catalog');
 
 const carts = new Map();
 let nextId = 1;
@@ -16,7 +16,7 @@ function addItem(cart, sku, qty) {
     if (!Number.isInteger(qty) || qty < 1) return { error: 'qty must be a positive integer', status: 400 };
     const line = cart.items.find((i) => i.sku === sku);
     if (line) line.qty += qty;
-    else cart.items.push({ sku, qty });
+    else cart.items.push({ sku, name: catalog[sku].name, qty });
     return { cart };
 }
 
