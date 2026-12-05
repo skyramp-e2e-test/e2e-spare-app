@@ -11,15 +11,22 @@ services:
       timeout: 5s
       retries: 30
 
+  partner-sandbox:
+    build: ./partner-sandbox
+    ports:
+      - "4500:4500"
+
   api:
     build: .
     depends_on:
       db:
         condition: service_healthy
+      partner-sandbox:
+        condition: service_started
     environment:
       DATABASE_URL: postgres://app:app@db:5432/app
-      PAYMENTS_URL: https://api.paygate-live.example/v2
-      PAYMENTS_API_KEY: ${PAYMENTS_API_KEY:-}
+      PARTNER_API_KEY: ${PARTNER_API_KEY}
+      PARTNER_API_URL: ${PARTNER_API_URL}
       PORT: "3000"
     ports:
       - "3000:3000"
