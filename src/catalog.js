@@ -1,6 +1,12 @@
-// Product prices in cents (test data).
-module.exports = {
-    'MUG-1': { name: 'Mug', price: 1200 },
-    'TEE-1': { name: 'T-shirt', price: 2500 },
-    'CAP-1': { name: 'Cap', price: 1800 },
-};
+// Product names and prices, loaded from the inventory service when the API starts (GET /products).
+const INVENTORY_URL = process.env.INVENTORY_URL || 'http://localhost:4000';
+const catalog = {};
+
+async function load() {
+    const res = await fetch(`${INVENTORY_URL}/products`);
+    if (!res.ok) throw new Error(`inventory answered ${res.status}`);
+    Object.assign(catalog, (await res.json()).products);
+    return Object.keys(catalog).length;
+}
+
+module.exports = { catalog, load };
