@@ -31,6 +31,13 @@ app.post('/api/carts/:id/items', (req, res) => {
     if (r.error) return res.status(r.status).json({ error: r.error });
     res.status(201).json(view(c));
 });
+app.patch('/api/carts/:id/items/:sku', (req, res) => {
+    const c = withCart(req, res);
+    if (!c) return;
+    const r = cart.setQty(c, req.params.sku, Number(req.body && req.body.qty));
+    if (r.error) return res.status(r.status).json({ error: r.error });
+    res.json(view(c));
+});
 app.delete('/api/carts/:id/items/:sku', (req, res) => {
     const c = withCart(req, res);
     if (!c) return;
