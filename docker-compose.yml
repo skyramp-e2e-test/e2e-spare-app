@@ -1,0 +1,17 @@
+services:
+  inventory:
+    build: ./inventory
+    environment:
+      PORT: "4000"
+    ports:
+      - "4000:4000"
+
+  api:
+    build: .
+    depends_on:
+      - inventory
+    environment:
+      INVENTORY_URL: http://inventory:4000
+      PORT: "3000"
+    ports:
+      - "3000:3000"
