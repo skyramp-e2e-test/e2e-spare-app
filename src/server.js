@@ -1,8 +1,6 @@
 const express = require('express');
 const { Pool } = require('pg');
 
-// APP_MODE=live uses the database. Anything else (the default) is demo mode:
-// the API answers, accepts writes, but keeps nothing and lists a fixed sample.
 const MODE = process.env.APP_MODE === 'live' ? 'live' : 'demo';
 const pool = MODE === 'live' ? new Pool({ connectionString: process.env.DATABASE_URL }) : null;
 const SAMPLE = [{ id: 1, name: 'Sample record A' }, { id: 2, name: 'Sample record B' }];
