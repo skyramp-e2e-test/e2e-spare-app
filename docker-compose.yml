@@ -6,12 +6,23 @@ services:
     ports:
       - "4000:4000"
 
+  # The carrier's quote service. The carrier runs it in production; locally it starts only with
+  # `docker compose --profile carrier up`. Without it, GET /api/carts/:id/shipping answers 503.
+  shipping:
+    build: ./shipping
+    profiles: ["carrier"]
+    environment:
+      PORT: "4100"
+    ports:
+      - "4100:4100"
+
   api:
     build: .
     depends_on:
       - inventory
     environment:
       INVENTORY_URL: http://inventory:4000
+      SHIPPING_URL: http://shipping:4100
       PORT: "3000"
     ports:
       - "3000:3000"
