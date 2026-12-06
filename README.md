@@ -6,7 +6,7 @@ A small shop: an API with carts, promo codes and checkout, and an inventory serv
 | --- | --- | --- |
 | API | `src/` | 3000 |
 | Inventory | `inventory/` | 4000 |
-| Shipping quotes (the carrier's; only with `--profile carrier`) | `shipping/` | 4100 |
+| Shipping quotes (the carrier's; only with `--profile carrier` and the carrier's key in `CARRIER_API_KEY`) | `shipping/` | 4100 |
 
 ```sh
 docker compose up --build

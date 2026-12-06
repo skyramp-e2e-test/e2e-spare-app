@@ -19,6 +19,8 @@ Prices are in cents. All data is in memory (test data).
   (mug 350 g, T-shirt 200 g, cap 150 g).
 - A zip that is not 5 digits gets 400; an empty cart 400; an unknown cart 404.
 - If the quote service can't be reached, the API answers 503 `{"error": "shipping quotes are unavailable"}`.
+- The quote service needs the carrier's API key, `CARRIER_API_KEY` (a secret the carrier issues: `cak_` + 32 hex), and
+  checks it with the carrier when it starts; without a key the carrier accepts, it does not start.
 
 ## R3. Changing a line's quantity
 
@@ -43,3 +45,9 @@ Prices are in cents. All data is in memory (test data).
 
 - A cart that nobody has changed for 24 hours is deleted by an hourly sweep; after that, `GET /api/carts/:id`
   answers 404. Any change to the cart (adding, changing or removing items, a promo code) starts the 24 hours again.
+
+## R7. Receipts by email
+
+- When an order is placed, the customer gets a receipt by email through the company's mail relay: order id, lines,
+  total. **Not built in this change**: the mail relay isn't part of this repository, and the receipt is planned for
+  the next release. Nothing in the API sends mail yet.

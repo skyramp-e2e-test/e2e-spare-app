@@ -7,11 +7,14 @@ services:
       - "4000:4000"
 
   # The carrier's quote service. The carrier runs it in production; locally it starts only with
-  # `docker compose --profile carrier up`. Without it, GET /api/carts/:id/shipping answers 503.
+  # `docker compose --profile carrier up` and the carrier's key in CARRIER_API_KEY (a secret; never in this repo).
+  # Without it, GET /api/carts/:id/shipping answers 503.
   shipping:
     build: ./shipping
     profiles: ["carrier"]
     environment:
+      CARRIER_API_KEY: ${CARRIER_API_KEY}
+      CARRIER_API_URL: https://api.parcel-carrier.example/v1
       PORT: "4100"
     ports:
       - "4100:4100"
