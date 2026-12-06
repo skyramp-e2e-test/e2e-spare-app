@@ -1,0 +1,8 @@
+{
+  "service": "inventory",
+  "stock": {
+    "apple": 12,
+    "pear": 4,
+    "plum": 0
+  }
+}
