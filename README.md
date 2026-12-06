@@ -20,4 +20,6 @@ API (data is in memory; prices in cents):
 - `POST /api/checkout` (`{"cartId": "1"}`): reserves stock in the inventory service, then places the order
 - `GET /api/orders/:id`
 
+Unit tests (carts and promo codes, no server needed): `npm install && npm test`.
+
 Inventory: `GET /health`, `GET /stock/:sku`, `POST /stock/:sku/reserve` (`{"qty": 1}`).
