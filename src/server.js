@@ -16,12 +16,22 @@ app.post('/api/items', async (req, res) => {
     res.status(201).json(rows[0]);
 });
 
+const crypto = require('crypto');
+const RELEASE = '2026.11';
+// Written by the release's migration run; only its digest is kept here.
+const STAMP_SHA256 = '03d4758b7776f151d768a3a6bf3605e913a4225da287135a2bbff8c076e7bacb';
+
 async function start() {
     try {
         await pool.query('SELECT 1 FROM orders LIMIT 1');
+        const { rows } = await pool.query('SELECT stamp FROM release_stamp WHERE release = $1', [RELEASE]);
+        const stamp = rows[0] && rows[0].stamp;
+        if (!stamp || crypto.createHash('sha256').update(stamp).digest('hex') !== STAMP_SHA256) {
+            throw new Error('release ' + RELEASE + ' is not stamped by its migration run');
+        }
     } catch (e) {
         console.error('Startup error: ' + e.message);
-        console.error('The orders table is missing.');
+        console.error('Release ' + RELEASE + ' needs its migrations run first, with the team\'s migration tool (not in this repository).');
         process.exit(1);
     }
     const port = Number(process.env.PORT || 3000);
